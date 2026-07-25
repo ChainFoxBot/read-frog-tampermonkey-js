@@ -1,5 +1,6 @@
 node_modules/
-dist/
+dist/*
+!dist/read-frog-release.user.js
 .pi/
 coverage/
 .DS_Store

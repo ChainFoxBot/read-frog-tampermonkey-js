@@ -25,7 +25,7 @@ export interface TranslationProvider {
   readonly supportsBatch: boolean
   translate(request: ProviderRequest): Promise<string[]>
   summarize?(title: string, content: string, signal?: AbortSignal): Promise<string | null>
-  detectLanguage?(text: string, signal?: AbortSignal): Promise<DetectedLanguageCode | "und" | null>
+  detectLanguage?(text: string, signal?: AbortSignal): Promise<DetectedLanguageCode | null>
 }
 
 export type HttpTransport = (options: HttpRequestOptions) => Promise<HttpResponse>

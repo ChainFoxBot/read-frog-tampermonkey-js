@@ -1,4 +1,4 @@
-import { LOCALE_TO_ISO6393, type LangCodeISO6393 } from "@read-frog/definitions"
+import { LOCALE_TO_ISO6393, type LangCodeISO6393 } from "@/translation/language-codes"
 import type { Config } from "@/config/types"
 import { detectLanguageLocally } from "@/translation/language-detection"
 import { prepareTranslationText } from "@/translation/text"

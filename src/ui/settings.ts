@@ -16,7 +16,7 @@ import { fetchProviderModels, testProviderConnection } from "@/providers/connect
 import {
   LANG_CODE_ISO6391_OPTIONS,
   LANG_CODE_TO_ZH_NAME,
-} from "@read-frog/definitions"
+} from "@/translation/language-codes"
 import { LANGUAGE_LABELS } from "@/providers/languages"
 import { getRecommendedProviderOptions, PROVIDER_MODEL_PRESETS } from "@/providers/options"
 import {
@@ -562,7 +562,7 @@ export class SettingsTab {
     skipList.setAttribute("aria-label", "已跳过语言")
     const refreshAddButton = () => {
       addSkipLanguage.disabled = !skipSelect.value || this.config.translate.page.skipLanguages.includes(
-        skipSelect.value as Config["translate"]["page"]["skipLanguages"][number],
+        skipSelect.value,
       )
     }
     const updateSkipLanguages = (
@@ -613,7 +613,7 @@ export class SettingsTab {
     skipSelect.addEventListener("change", refreshAddButton)
     addSkipLanguage.addEventListener("click", () => {
       if (!skipSelect.value || addSkipLanguage.disabled) return
-      const code = skipSelect.value as Config["translate"]["page"]["skipLanguages"][number]
+      const code = skipSelect.value
       updateSkipLanguages([...this.config.translate.page.skipLanguages, code])
       skipSelect.value = ""
       refreshAddButton()

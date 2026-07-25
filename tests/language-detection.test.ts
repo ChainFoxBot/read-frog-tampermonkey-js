@@ -22,11 +22,11 @@ function detectionConfig(): Config {
 
 function mockDetectionProvider(
   service: TranslationService,
-  results: Array<DetectedLanguageCode | "und" | null | Error>,
+  results: Array<DetectedLanguageCode | null | Error>,
 ) {
   let index = 0
   const detectLanguage = vi.fn<
-    (text: string, signal?: AbortSignal) => Promise<DetectedLanguageCode | "und" | null>
+    (text: string, signal?: AbortSignal) => Promise<DetectedLanguageCode | null>
   >((text, signal) => {
     void text
     void signal

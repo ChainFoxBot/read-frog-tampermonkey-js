@@ -1,7 +1,7 @@
 import {
   LANG_CODE_ISO6393_OPTIONS,
   type LangCodeISO6393,
-} from "@read-frog/definitions"
+} from "@/translation/language-codes"
 
 export const SUPPORTED_LANGUAGES = [
   "ar",

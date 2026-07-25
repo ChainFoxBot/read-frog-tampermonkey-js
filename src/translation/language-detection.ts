@@ -3,9 +3,8 @@ import {
   LANG_CODE_ISO6393_OPTIONS,
   LANG_CODE_TO_EN_NAME,
   LOCALE_TO_ISO6393,
-  type LangCodeISO6391,
   type LangCodeISO6393,
-} from "@read-frog/definitions"
+} from "@/translation/language-codes"
 import { franc } from "franc"
 
 export const PAGE_LANGUAGE_TEXT_SAMPLE_LIMIT = 3000
@@ -34,7 +33,7 @@ const ISO6391_TO_ISO6393 = createISO6391ToISO6393Map()
 export type LanguageDetectionSource = "metadata" | "llm" | "franc" | "fallback"
 
 export interface LanguageDetectionResult {
-  code: LangCodeISO6393 | "und"
+  code: LangCodeISO6393
   source: LanguageDetectionSource
 }
 
@@ -45,14 +44,10 @@ export interface PageLanguageSample {
 
 function createISO6391ToISO6393Map(): Map<string, LangCodeISO6393> {
   const result = new Map<string, LangCodeISO6393>()
-  for (const [iso6393, iso6391] of Object.entries(ISO6393_TO_6391) as Array<
-    [LangCodeISO6393, LangCodeISO6391 | undefined]
-  >) {
+  for (const [iso6393, iso6391] of Object.entries(ISO6393_TO_6391)) {
     if (iso6391 && !result.has(iso6391.toLowerCase())) result.set(iso6391.toLowerCase(), iso6393)
   }
-  for (const [locale, iso6393] of Object.entries(LOCALE_TO_ISO6393) as Array<
-    [LangCodeISO6391, LangCodeISO6393 | undefined]
-  >) {
+  for (const [locale, iso6393] of Object.entries(LOCALE_TO_ISO6393)) {
     if (iso6393) result.set(locale.toLowerCase(), iso6393)
   }
   return result
@@ -156,7 +151,7 @@ export function detectLanguageLocally(text: string): LanguageDetectionResult {
     : { code: "und", source: "fallback" }
 }
 
-function metadataMatches(metadataCode: LangCodeISO6393, code: LangCodeISO6393 | "und"): boolean {
+function metadataMatches(metadataCode: LangCodeISO6393, code: LangCodeISO6393): boolean {
   return code === metadataCode || (metadataCode === "cmn-Hant" && code === "cmn")
 }
 
@@ -183,7 +178,7 @@ Use "und" when the language is not in the supported list.
 Supported ISO 639-3 language codes:
 ${Object.entries(LANG_CODE_TO_EN_NAME).map(([code, name]) => `- ${code}: ${name}`).join("\n")}`
 
-export function parseDetectedLanguageCode(rawOutput: string): LangCodeISO6393 | "und" | null {
+export function parseDetectedLanguageCode(rawOutput: string): LangCodeISO6393 | null {
   const cleaned = rawOutput.trim()
     .replace(/^```[ \t]*\w*[ \t]*\n?/, "")
     .replace(/\s*```$/, "")

@@ -5,8 +5,16 @@ Copyright (C) Read Frog contributors.
 This project is a modified work derived from Read Frog:
 https://github.com/mengxi-ream/read-frog
 
+This userscript adaptation contains substantial modifications for Tampermonkey,
+Safari compatibility, standalone settings, provider integration, dynamic page
+translation, security hardening, and release packaging. The current modified
+release was prepared in 2026.
+
 Read Frog and this userscript are distributed under the GNU General Public
-License, version 3. See LICENSE for the complete license text.
+License, version 3. See LICENSE for the complete license text. The corresponding
+source and build instructions for dist/read-frog-release.user.js are available
+in this repository.
 
 The Read Frog name and logo remain attributable to the Read Frog project.
-Lucide icons are used under the ISC License.
+Bundled third-party software retains its original notices and permissive
+licenses. See THIRD_PARTY_NOTICES.md and THIRD_PARTY_LICENSES.txt.

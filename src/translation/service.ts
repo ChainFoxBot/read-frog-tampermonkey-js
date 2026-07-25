@@ -21,7 +21,7 @@ import { sha256 } from "@/translation/hash"
 import { RequestQueue } from "@/translation/request-queue"
 import { normalizeForComparison, prepareTranslationText } from "@/translation/text"
 import { getOrCreateWebPageContext } from "@/translation/page-context"
-import { ISO6393_TO_6391 } from "@read-frog/definitions"
+import { ISO6393_TO_6391 } from "@/translation/language-codes"
 import {
   detectLanguageLocally,
   getPageLanguageSample,

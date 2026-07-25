@@ -1,4 +1,4 @@
-import { LANG_CODE_TO_ZH_NAME } from "@read-frog/definitions"
+import { LANG_CODE_TO_ZH_NAME } from "@/translation/language-codes"
 import type { Config } from "@/config/types"
 import type { LanguageDetectionResult } from "@/translation/language-detection"
 

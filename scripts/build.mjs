@@ -7,7 +7,7 @@ await mkdir(new URL("../dist", import.meta.url), { recursive: true })
 
 const buildContext = await context({
   entryPoints: [new URL("../src/index.ts", import.meta.url).pathname],
-  outfile: new URL("../dist/read-frog.user.js", import.meta.url).pathname,
+  outfile: new URL("../dist/read-frog-release.user.js", import.meta.url).pathname,
   bundle: true,
   format: "iife",
   target: ["safari17"],
