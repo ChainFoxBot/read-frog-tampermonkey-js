@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Read Frog Userscript Browser Fixture</title>
+    <style>
+      body {
+        margin: 0;
+        color: #202124;
+        background: #f6f7f8;
+        font: 17px/1.7 Georgia, serif;
+      }
+      main {
+        width: min(720px, calc(100% - 36px));
+        margin: 48px auto;
+        padding: 28px;
+        background: white;
+        border: 1px solid #e4e5e7;
+      }
+      h1 { font: 650 28px/1.2 -apple-system, BlinkMacSystemFont, sans-serif; }
+      @media (max-width: 640px) {
+        main { width: auto; margin: 18px 12px; padding: 20px; }
+        h1 { font-size: 24px; }
+      }
+    </style>
+    <script>
+      window.GM = {
+        getValue: async (_key, fallback) => fallback,
+        setValue: async () => undefined,
+        deleteValue: async () => undefined,
+        xmlHttpRequest: () => ({ abort() {} }),
+      }
+    </script>
+  </head>
+  <body>
+    <main>
+      <h1>Read Frog userscript smoke test</h1>
+      <p>This page verifies that the translated-content engine ignores its own isolated interface.</p>
+      <p>Dynamic article content and nested <a href="#link">inline links</a> remain available.</p>
+    </main>
+    <script src="/dist/read-frog.user.js"></script>
+  </body>
+</html>

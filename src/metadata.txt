@@ -1,0 +1,31 @@
+// ==UserScript==
+// @name         Read Frog 沉浸式翻译
+// @namespace    https://github.com/mengxi-ream/read-frog
+// @version      0.6.2
+// @description  Read Frog 网页双语与纯译模式，适用于 iOS 和 macOS Safari
+// @author       Read Frog contributors
+// @license      GPL-3.0-only
+// @homepageURL  https://readfrog.app
+// @supportURL   https://github.com/mengxi-ream/read-frog/issues
+// @match        http://*/*
+// @match        https://*/*
+// @run-at       document-start
+// @noframes
+// @grant        GM.getValue
+// @grant        GM.setValue
+// @grant        GM.deleteValue
+// @grant        GM.xmlHttpRequest
+// @grant        GM.openInTab
+// @grant        GM.addValueChangeListener
+// @grant        GM.removeValueChangeListener
+// @grant        GM.registerMenuCommand
+// @grant        GM.unregisterMenuCommand
+// @grant        GM_registerMenuCommand
+// @grant        GM_unregisterMenuCommand
+// @grant        GM_openInTab
+// @grant        GM_addValueChangeListener
+// @grant        GM_removeValueChangeListener
+// @connect      api.deepl.com
+// @connect      api-free.deepl.com
+// @connect      *
+// ==/UserScript==

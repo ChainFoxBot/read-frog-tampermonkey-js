@@ -1,0 +1,52 @@
+{
+  "name": "@read-frog/userscript",
+  "version": "0.6.2",
+  "private": true,
+  "description": "Read Frog immersive translation userscript for Safari",
+  "type": "module",
+  "license": "GPL-3.0-only",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:watch": "node scripts/build.mjs --watch",
+    "check": "pnpm typecheck && pnpm lint && pnpm test && pnpm build",
+    "lint": "eslint src tests",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@ai-sdk/deepseek": "^3.0.13",
+    "@ai-sdk/openai": "^4.0.18",
+    "@ai-sdk/openai-compatible": "^3.0.14",
+    "@ai-sdk/xai": "^4.0.18",
+    "@read-frog/definitions": "0.3.6",
+    "@webext-core/match-patterns": "^1.1.0",
+    "ai": "^7.0.35",
+    "css-tree": "^3.2.1",
+    "defuddle": "^0.19.2",
+    "entities": "^8.0.0",
+    "franc": "^6.2.0",
+    "js-sha256": "^0.11.0",
+    "lucide": "^0.544.0",
+    "marked": "^18.0.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.38.0",
+    "@types/css-tree": "^2.3.11",
+    "@types/tampermonkey": "^5.0.4",
+    "@vitest/coverage-v8": "^4.0.8",
+    "esbuild": "^0.27.0",
+    "eslint": "^9.38.0",
+    "eslint-config-prettier": "^10.1.8",
+    "globals": "^16.4.0",
+    "jsdom": "^27.0.1",
+    "prettier": "^3.6.2",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.46.2",
+    "vitest": "^4.0.8"
+  },
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22"
+  }
+}
